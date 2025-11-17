@@ -46,6 +46,7 @@ func init() {
 	gob.Register(&segments.Connection{})
 	gob.Register(&segments.Crystal{})
 	gob.Register(&segments.Dart{})
+	gob.Register(&segments.Delphi{})
 	gob.Register(&segments.Deno{})
 	gob.Register(&segments.Docker{})
 	gob.Register(&segments.Dotnet{})
@@ -195,6 +196,8 @@ const (
 	CRYSTAL SegmentType = "crystal"
 	// DART writes the active dart version
 	DART SegmentType = "dart"
+	// DELPHI writes the active Free Pascal Compiler version
+	DELPHI SegmentType = "delphi"
 	// DENO writes the active deno version
 	DENO SegmentType = "deno"
 	// DOCKER writes the docker context
@@ -385,6 +388,7 @@ var Segments = map[SegmentType]func() SegmentWriter{
 	CONNECTION:      func() SegmentWriter { return &segments.Connection{} },
 	CRYSTAL:         func() SegmentWriter { return &segments.Crystal{} },
 	DART:            func() SegmentWriter { return &segments.Dart{} },
+	DELPHI:          func() SegmentWriter { return &segments.Delphi{} },
 	DENO:            func() SegmentWriter { return &segments.Deno{} },
 	DOCKER:          func() SegmentWriter { return &segments.Docker{} },
 	DOTNET:          func() SegmentWriter { return &segments.Dotnet{} },
